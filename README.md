@@ -1,40 +1,50 @@
 # vue-layout
 
-基于 Vue 3 + Vite 的前端脚手架，顶部导航布局，内置登录/登出、首页、用户中心、错误页与可开关的本地 mock。
+基于 Vue 3 + Vite 的前端脚手架骨架，仅保留整体布局架构（header / main / footer），无页面、无样式、无图片，待自行设计。
 
 ## 技术栈
 
-Vue 3 (`<script setup>`) · Vite · vue-router · pinia · element-plus · axios · SCSS · vite-plugin-mock
+Vue 3 (`<script setup>`, JavaScript) · Vite · vue-router · pinia · shadcn-vue（Reka UI + Tailwind CSS v4 + @lucide/vue）· vite-plugin-mock
 
 ## 目录结构
 
 ```
 src/
-  api/          接口定义
-  assets/       静态资源
-  layout/       顶部导航布局 (header / main / footer)
+  layout/       布局骨架 (AppHeader / main / AppFooter)
+  lib/          cn 工具
   pinia/        状态管理
   router/       静态路由
-  style/        全局样式
-  utils/        请求封装
-  views/        页面 (login / dashboard / person / error)
-mock/           本地 mock 数据
+  views/        页面（Home 占位）
+  style.css     全局样式（Tailwind 入口 + shadcn 设计令牌）
+  main.js       应用入口
+mock/          本地 mock 接口（仅 mock 模式生效）
 ```
 
-## 开始
+## 环境与脚本
+
+三个 Vite mode 对应三个环境，mock 只在 mock 模式开启：
+
+| 命令 | mode | 环境 | mock | env 文件 |
+|---|---|---|---|---|
+| `pnpm dev` | development | 测试环境 | 关 | `.env.development` |
+| `pnpm mock` | mock | mock 环境 | 开 | `.env.mock` |
+| `pnpm build` | production | 线上环境 | 关 | `.env.production` |
+| `pnpm preview` | — | 预览构建产物 | 关 | — |
+
+## 添加 shadcn-vue 组件
 
 ```bash
-pnpm install
-pnpm dev          # 默认开启 mock
-pnpm mock         # 纯 mock 模式（端口 8080）
-pnpm build
+pnpm dlx shadcn-vue@latest add button
 ```
 
-## mock 开关
+## Mock
 
-通过 `.env.development` 中的 `VITE_USE_MOCK` 控制：
+`pnpm mock` 下，`vite-plugin-mock` 自动拦截 `/api/*` 请求，由 `mock/` 下的模块响应。`pnpm dev` / `pnpm build` 不含 mock。
 
-- `true`：使用本地 `mock/` 数据
-- `false`：请求经 vite proxy 转发到 `VITE_SERVER_API_URL` 真实后端
+页面里直接 `fetch('/api/user')` 即可拿到 mock 数据。新增接口在 `mock/` 下加文件：
 
-默认登录账号：`admin` / `123456`
+```js
+export default [
+  { url: '/api/user', method: 'get', response: () => ({ name: 'admin' }) }
+]
+```
