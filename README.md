@@ -48,3 +48,25 @@ export default [
   { url: '/api/user', method: 'get', response: () => ({ name: 'admin' }) }
 ]
 ```
+
+## Request
+
+`src/utils/request.js` 基于 axios 封装：baseURL 与 timeout 从 env 读、请求带 cookie、统一业务码。
+
+```js
+import request from '@/utils/request'
+
+// 成功直接拿到 data；失败 reject
+const user = await request({ url: '/api/user', method: 'get' })
+```
+
+- baseURL 取 `VITE_API_BASE_URL`，留空走相对路径（mock 模式由 `vite-plugin-mock` 拦截，dev 模式走 vite 代理）。
+- 请求默认带 cookie（`withCredentials: true`）。
+- 响应结构假设 `{ code, message, data }`，`code === 0` 为成功，其余按业务错误 reject；按真实后端约定调整 `src/utils/request.js`。
+
+## 登录与路由
+
+- `/login` 登录页（全屏，无全局 header/footer）；`/` 首页（需登录）；其余未匹配跳 error 页。
+- 登录态存于 `src/pinia/modules/user.js`（localStorage 持久化），路由守卫读 `isLoggedIn`：未登录跳 `/login`，已登录访问 `/login` 跳 `/`。
+- mock 账号：`admin` / `123456`（仅 mock 模式生效，`mock/user.js` 的 `/api/login`）。
+- 首页：左侧栏（新对话 + 历史 + 底部圆形头像）+ 右侧对话区（输入框，本地 mock 假回复）。

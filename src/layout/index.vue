@@ -1,14 +1,14 @@
 <template>
   <div class="flex min-h-screen flex-col">
-    <AppHeader />
-    <main class="flex-1">
+    <Header />
+    <main class="flex-1 min-h-0">
       <router-view />
     </main>
-    <AppFooter />
+    <Footer />
   </div>
 </template>
 
 <script setup>
-import AppHeader from '@/layout/components/AppHeader.vue'
-import AppFooter from '@/layout/components/AppFooter.vue'
+import Header from '@/layout/components/Header.vue'
+import Footer from '@/layout/components/Footer.vue'
 </script>
