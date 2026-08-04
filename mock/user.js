@@ -1,18 +1,11 @@
-// 本地 mock 接口示例：mock 模式下 vite-plugin-mock 拦截 /api/* 请求
-// 页面里调用 request({ url: '/api/xxx' }) 即可拿到 mock 数据
+import fs from 'node:fs'
 export default [
   {
-    url: '/api/login',
-    method: 'post',
-    response: () => {
-      return { code: 0, data: { token: 'e8b1a2c4-6f3d-4a9e-9c7b-2d5f8a1e0b3c' } }
-    }
-  },
-  {
-    url: '/api/user/getInfo',
+    url: '/api/user/info',
     method: 'get',
     response: () => {
-      return { code: 0, data: { name: 'admin', role: 'admin' } }
+      fs.appendFileSync('/tmp/probe-hits.txt', 'hit\n')
+      return { code: 0, msg: 'ok', data: { id: 1, name: 'admin' } }
     }
   }
 ]

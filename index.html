@@ -2,12 +2,39 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vue Layout</title>
+    <title>%VITE_APP_NAME%</title>
+    <style>
+      /* 首屏骨架：路由守卫探活登录态期间显示，Vue 挂载后被整体替换。
+         写在这里而不是组件里，因为它要在 JS chunk 下载完之前就可见。 */
+      #app-loading {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #fff;
+      }
+      #app-loading i {
+        width: 24px;
+        height: 24px;
+        border: 2px solid #e5e5e5;
+        border-top-color: #737373;
+        border-radius: 50%;
+        animation: app-spin 0.7s linear infinite;
+      }
+      @keyframes app-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app">
+      <div id="app-loading"><i></i></div>
+    </div>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

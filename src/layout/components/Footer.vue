@@ -1,7 +1,14 @@
 <template>
-  <footer class="bg-surface-dark px-6 py-6 text-center text-sm text-on-dark-soft">
-    © 2026 Vue Layout. All rights reserved.
+  <footer class="shrink-0 border-t border-border bg-background">
+    <div
+      class="app-container flex h-14 items-center justify-center text-sm text-muted-foreground"
+    >
+      © {{ year }} {{ appName }}
+    </div>
   </footer>
 </template>
 
-<script setup></script>
+<script setup>
+const year = new Date().getFullYear()
+const appName = import.meta.env.VITE_APP_NAME
+</script>

@@ -1,110 +1,73 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
+/**
+ * 只做 light 模式。
+ * shadcn-vue 生成的组件带大量 `dark:` 类，Tailwind v4 下 `dark:` 默认走
+ * prefers-color-scheme，系统开深色时会误生效；这里把它绑到永不出现的 .dark 类上，
+ * 使这些类恒不命中，同时保证 `shadcn-vue add` 生成的代码无需手改。
+ */
+@custom-variant dark (&:where(.dark, .dark *));
 
+/**
+ * 设计令牌：shadcn 官方 neutral 基色，数值即官方默认值，不做品牌化改写。
+ */
 :root {
-  --radius: 8px;
-  --radius-xs: 4px;
-  --radius-sm: 6px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
-  --radius-pill: 9999px;
+  --radius: 0.625rem;
 
-  /* Anthropic 品牌色（DESIGN.md：暖奶油底 + 珊瑚色 CTA + 暗海军蓝产品面板） */
-  --color-primary: #cc785c;
-  --color-primary-active: #a9583e;
-  --color-primary-disabled: #e6dfd8;
-  --color-ink: #141413;
-  --color-body: #3d3d3a;
-  --color-body-strong: #252523;
-  --color-muted: #6c6a64;
-  --color-muted-soft: #8e8b82;
-  --color-hairline: #e6dfd8;
-  --color-hairline-soft: #ebe6df;
-  --color-canvas: #faf9f5;
-  --color-surface-soft: #f5f0e8;
-  --color-surface-card: #efe9de;
-  --color-surface-cream-strong: #e8e0d2;
-  --color-surface-dark: #181715;
-  --color-surface-dark-elevated: #252320;
-  --color-surface-dark-soft: #1f1e1b;
-  --color-on-primary: #ffffff;
-  --color-on-dark: #faf9f5;
-  --color-on-dark-soft: #a09d96;
-  --color-accent-teal: #5db8a6;
-  --color-accent-amber: #e8a55a;
-  --color-success: #5db872;
-  --color-warning: #d4a017;
-  --color-error: #c64545;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
 
-  /* shadcn 语义色映射到 Anthropic 色板，保持组件库兼容 */
-  --background: var(--color-canvas);
-  --foreground: var(--color-ink);
-  --card: var(--color-canvas);
-  --card-foreground: var(--color-ink);
-  --popover: var(--color-canvas);
-  --popover-foreground: var(--color-ink);
-  --primary: var(--color-primary);
-  --primary-foreground: var(--color-on-primary);
-  --secondary: var(--color-surface-card);
-  --secondary-foreground: var(--color-ink);
-  --muted: var(--color-surface-soft);
-  --muted-foreground: var(--color-muted);
-  --accent: var(--color-surface-cream-strong);
-  --accent-foreground: var(--color-ink);
-  --destructive: var(--color-error);
-  --border: var(--color-hairline);
-  --input: var(--color-hairline);
-  --ring: var(--color-primary);
-  --chart-1: var(--color-primary);
-  --chart-2: var(--color-accent-teal);
-  --chart-3: var(--color-accent-amber);
-  --chart-4: var(--color-success);
-  --chart-5: var(--color-warning);
-  --sidebar: var(--color-canvas);
-  --sidebar-foreground: var(--color-ink);
-  --sidebar-primary: var(--color-primary);
-  --sidebar-primary-foreground: var(--color-on-primary);
-  --sidebar-accent: var(--color-surface-card);
-  --sidebar-accent-foreground: var(--color-ink);
-  --sidebar-border: var(--color-hairline);
-  --sidebar-ring: var(--color-primary);
-}
+  /* 状态色：shadcn 默认只给 destructive，后台场景补齐 success / warning */
+  --success: oklch(0.627 0.155 149.2);
+  --success-foreground: oklch(0.985 0 0);
+  --warning: oklch(0.769 0.153 70.08);
+  --warning-foreground: oklch(0.145 0 0);
 
-.dark {
-  --background: var(--color-surface-dark);
-  --foreground: var(--color-on-dark);
-  --card: var(--color-surface-dark-elevated);
-  --card-foreground: var(--color-on-dark);
-  --popover: var(--color-surface-dark-elevated);
-  --popover-foreground: var(--color-on-dark);
-  --primary: var(--color-primary);
-  --primary-foreground: var(--color-on-primary);
-  --secondary: var(--color-surface-dark-soft);
-  --secondary-foreground: var(--color-on-dark);
-  --muted: var(--color-surface-dark-soft);
-  --muted-foreground: var(--color-on-dark-soft);
-  --accent: var(--color-surface-dark-elevated);
-  --accent-foreground: var(--color-on-dark);
-  --destructive: var(--color-error);
-  --border: color-mix(in oklab, var(--color-on-dark) 10%, transparent);
-  --input: color-mix(in oklab, var(--color-on-dark) 15%, transparent);
-  --ring: var(--color-primary);
-  --sidebar: var(--color-surface-dark);
-  --sidebar-foreground: var(--color-on-dark);
-  --sidebar-primary: var(--color-primary);
-  --sidebar-primary-foreground: var(--color-on-primary);
-  --sidebar-accent: var(--color-surface-dark-elevated);
-  --sidebar-accent-foreground: var(--color-on-dark);
-  --sidebar-border: color-mix(in oklab, var(--color-on-dark) 10%, transparent);
-  --sidebar-ring: var(--color-primary);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
 }
 
 @theme inline {
-  --font-display: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  /* Tailwind 默认字体栈 + CJK 回退（Windows 下 system-ui 落到 Segoe UI 会让中文退化成宋体） */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "PingFang SC", "Microsoft YaHei", sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji";
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -121,6 +84,11 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -137,37 +105,11 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+}
 
-  --color-primary-active: var(--color-primary-active);
-  --color-primary-disabled: var(--color-primary-disabled);
-  --color-ink: var(--color-ink);
-  --color-body: var(--color-body);
-  --color-body-strong: var(--color-body-strong);
-  --color-muted-soft: var(--color-muted-soft);
-  --color-hairline: var(--color-hairline);
-  --color-hairline-soft: var(--color-hairline-soft);
-  --color-canvas: var(--color-canvas);
-  --color-surface-soft: var(--color-surface-soft);
-  --color-surface-card: var(--color-surface-card);
-  --color-surface-cream-strong: var(--color-surface-cream-strong);
-  --color-surface-dark: var(--color-surface-dark);
-  --color-surface-dark-elevated: var(--color-surface-dark-elevated);
-  --color-surface-dark-soft: var(--color-surface-dark-soft);
-  --color-on-primary: var(--color-on-primary);
-  --color-on-dark: var(--color-on-dark);
-  --color-on-dark-soft: var(--color-on-dark-soft);
-  --color-accent-teal: var(--color-accent-teal);
-  --color-accent-amber: var(--color-accent-amber);
-  --color-success: var(--color-success);
-  --color-warning: var(--color-warning);
-  --color-error: var(--color-error);
-
-  --radius-xs: var(--radius-xs);
-  --radius-sm: var(--radius-sm);
-  --radius-md: var(--radius);
-  --radius-lg: var(--radius-lg);
-  --radius-xl: var(--radius-xl);
-  --radius-pill: var(--radius-pill);
+/* 页面内容水平边界：header / footer / 无侧边栏页面共用 */
+@utility app-container {
+  @apply mx-auto w-full max-w-[1280px] px-6;
 }
 
 @layer base {
@@ -175,10 +117,6 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground font-sans;
-  }
-  h1, h2, h3 {
-    @apply font-display font-normal;
-    letter-spacing: -0.02em;
+    @apply bg-background text-foreground font-sans antialiased;
   }
 }
